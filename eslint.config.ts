@@ -1,6 +1,7 @@
 import { globalIgnores } from 'eslint/config'
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import pluginVue from 'eslint-plugin-vue'
+import typescriptEslint from 'typescript-eslint';
 
 // To allow more languages other than `ts` in `.vue` files, uncomment the following lines:
 // import { configureVueProject } from '@vue/eslint-config-typescript'
@@ -16,13 +17,18 @@ export default defineConfigWithVueTs(
   globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
 
   pluginVue.configs['flat/essential'],
+  // typescriptEslint.configs.recommended,
   vueTsConfigs.recommended,
+
   {
+    // plugins: {
+    //   "@typescript-eslint": typescriptEslint.plugin
+    // },
     name: "other",
     rules: {
-      "vue/prop-name-casing": "error"
+      "vue/prop-name-casing": "error",
       // "@typescript-eslint/no-floating-promises":"error",
-      // "@typescript-eslint/return-await": ["error", "always"],
+
 
     }
   }
